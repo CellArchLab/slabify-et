@@ -46,7 +46,7 @@ Now, you should be able to run the `slabify` command.
 # Usage
 Using Slabify is straightforward:
 ```bash
-slabify --input tomogram.mrc --output tomogram_slab_mask.mrc
+slabify -i tomogram.mrc -o tomogram_slab_mask.mrc
 ```
 You may want to turn a few knobs to fine tune your results of course. Type `slabify --help` to see all options. See also the [FAQ](https://github.com/CellArchLab/slabify#faq) below.
 
@@ -63,7 +63,7 @@ Anything in this range of tomogram dimensions and pixel sizes should work well. 
 While Slabify should work on any tomogram, high-contrast and "clean" tomos tend to give the best results. These can be obtained by applying a denoising tool such as [cryoCARE](https://github.com/juglab/cryoCARE_pip), [IsoNet](https://github.com/IsoNet-cryoET/IsoNet) or [DeepDeWedge](https://github.com/MLI-lab/DeepDeWedge) to your data before running Slabify. For a quicker alternative, the deconvolution filter from [Warp]((https://doi.org/10.1038/s41592-019-0580-y)) also works well for our purposes. See [here](https://github.com/CellArchLab/slabify-et/wiki/How-to-deconvolve-a-tomogram-using-IMOD) how to apply it using IMOD.
 
 ### The estimated slab is too thin, how can I improve it?
-It is known that Slabify can be quite conservative in its estimation of the lamella boundaries. There are a few tips you can try to get thicker slab masks:
+It is known that Slabify can be quite conservative in its estimation of the lamella boundaries. This is desirable in most cases, as you probably want to exclude the damage layer from FIB milling on both sides of the lamella. However, there are a few tips you can try to get thicker slab masks:
 * The easiest way is to use the `--offset` option to arbitrarily grow your slab mask in the Z direction. Note that a negative value can be provided to make the slab *thinner*!
 * You can increase the number of `--iterations`. 3 to 5 iterations are usually good.
 * You can slightly decrease the `--percentile` of highest variance points in order to capture more information, say from 95 to 94.
