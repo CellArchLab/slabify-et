@@ -1,3 +1,8 @@
+v0.6.0: 
+    - Added regularization option, to make top and bottom planes as similar to the central plane as desired.
+v0.5.0:
+    - Changed algorithm to a new method that selects points based on the statistical distribution of their distances to the central plane of the lamella. This method achieves a better estimation of the lamella top and bottom edges than the previous iterative method. The range used to select points can be specified through the --percentile-thresholds argument, and defaults to (10, 20, 80, 90).
+    - Changed default variance percentile back to 95
 v0.4.0:
     - Added verbose option to print number of points used at each fitting iteration
     - Changed default percentile to 94

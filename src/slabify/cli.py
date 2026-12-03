@@ -124,6 +124,12 @@ def parse_args() -> argparse.Namespace:
         default=(10, 20, 80, 90),
         help="Percentile thresholds for defining the thresholds for above and below points.",
     )
+    auto_opts.add_argument(
+        "-r","--regularization",
+        type=float,
+        default=0.5,
+        help="Regularization factor, between 0.0 and 1.0. A value of 0.0 means no regularization, top and bottom planes are fully independent. A value of 1.0 means top and bottom planes are identical to the central plane of the lamella except for the Z offset.",
+    )
     auto_opts.add_argument("--seed", type=int, default=4056, help="Random seed.")
     auto_opts.add_argument(
         "--verbose",
@@ -169,11 +175,17 @@ def main():
     thickness = args.thickness
     var_percentile = args.percentile
     percentile_thresholds = args.percentile_thresholds
+    r = args.regularization
     seed = args.seed
     angpix = args.angpix
     verbose = args.verbose
     write_points = args.write_points
     points_file = args.points_file
+
+    if r < 0.0 or r > 1.0:
+        raise ValueError(
+            f"Regularization factor r must be between 0.0 and 1.0, but got {r}."
+        )
 
     inmrc = mrcfile.open(input, permissive=True)
     tomo = np.array(inmrc.data)
@@ -191,6 +203,7 @@ def main():
         thickness=thickness,
         var_percentile=var_percentile,
         percentile_thresholds=percentile_thresholds,
+        r=r,
         seed=seed,
         verbose=verbose,
         write_points=write_points,
