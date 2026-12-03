@@ -1,3 +1,5 @@
+v0.6.1:
+    - Released on PyPI
 v0.6.0: 
     - Added regularization option, to make top and bottom planes as similar to the central plane as desired.
 v0.5.0:

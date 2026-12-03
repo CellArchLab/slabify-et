@@ -32,7 +32,11 @@ conda create -n slabify python=3.12
 ```bash
 conda activate slabify
 ```
-3. Clone the repo and install Slabify using `pip`:
+3. Install Slabify from PyPI:
+```bash
+pip install slabify
+```
+Or, for the latest development version, install from the repo:
 ```bash
 git clone https://github.com/CellArchLab/slabify-et.git
 cd slabify-et
@@ -60,7 +64,7 @@ The following tomogram sizes have been tested:
 Anything in this range of tomogram dimensions and pixel sizes should work well. The `--boxsize` and `--n-samples` options might need to be adjusted if you have something very different.
 
 ### What kind of filtering should I apply to my tomograms?
-While Slabify should work on any tomogram, high-contrast and "clean" tomos tend to give the best results. These can be obtained by applying a denoising tool such as [DeepDeWedge](https://github.com/MLI-lab/DeepDeWedge), [ICECREAM](https://github.com/swing-research/icecream) or [IsoNet2](https://github.com/IsoNet-cryoET/IsoNet2) to your data before running Slabify. For a quicker alternative, the deconvolution filter from [Warp]((https://doi.org/10.1038/s41592-019-0580-y)) also works well for our purposes. See [here](https://github.com/CellArchLab/slabify-et/wiki/How-to-deconvolve-a-tomogram-using-IMOD) for how to apply it using the IMOD implementation.
+While Slabify should work on any tomogram, high-contrast and "clean" tomos tend to give the best results. These can be obtained by applying a denoising tool such as [DeepDeWedge](https://github.com/MLI-lab/DeepDeWedge), [ICECREAM](https://github.com/swing-research/icecream) or [IsoNet2](https://github.com/IsoNet-cryoET/IsoNet2) to your data before running Slabify. For a quicker alternative, the deconvolution filter from [Warp](https://doi.org/10.1038/s41592-019-0580-y) also works well for our purposes. See [here](https://github.com/CellArchLab/slabify-et/wiki/How-to-deconvolve-a-tomogram-using-IMOD) for how to apply it using the IMOD implementation.
 
 ### The estimated slab is too thin, how can I improve it?
 It is known that Slabify can be quite conservative in its estimation of the lamella boundaries. This is desirable in most cases, as you probably want to exclude the damage layer from FIB milling on both sides of the lamella. However, there are a few tips you can try to get thicker slab masks:
